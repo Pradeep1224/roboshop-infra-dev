@@ -20,7 +20,7 @@ resource "aws_lb_listener" "https" {
   port              = "443"
   protocol          = "HTTPS"
   ssl_policy = "ELBSecurityPolicy-2016-08"
-  certificate_arn = local.frontend_alb_ceritficate.arn
+  certificate_arn = local.frontend_alb_ceritficate_arn
 
   default_action {
     type = "fixed-response"

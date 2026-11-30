@@ -6,6 +6,6 @@ data "aws_ssm_parameter" "public_subnet_ids" {
   
 }
 
-data "aws_ssm_parameter" "frontend_alb_certificate.arn"{
+data "aws_ssm_parameter" "frontend_alb_certificate_arn"{
 name = "/${var.project}/${var.environment}/frontend_alb_ceritficate_arn"
 }
