@@ -234,9 +234,9 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
   security_group_id = local.backend_alb_sg_id # destination, where you are creating the rule
 
   referenced_security_group_id   = local.frontend_sg_id # source, where is traffic coming from
-  from_port   = 80
+ from_port   = 80
   ip_protocol = "tcp"
-  to_port     = 80
+  to_port     = 80 
 }
 
 resource "aws_vpc_security_group_ingress_rule" "backend_alb_bastion" {
@@ -255,7 +255,52 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_vpn" {
   from_port   = 80
   ip_protocol = "tcp"
   to_port     = 80
+
+
 }
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_catalogue" {
+  security_group_id = local.backend_alb_sg_id # destination, where you are creating the rule
+
+  referenced_security_group_id   = local.catalogue_sg_id # source, where is traffic coming from
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
+}
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_user" {
+  security_group_id = local.backend_alb_sg_id # destination, where you are creating the rule
+
+  referenced_security_group_id   = local.user_sg_id # source, where is traffic coming from
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
+}
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_cart" {
+  security_group_id = local.backend_alb_sg_id # destination, where you are creating the rule
+
+  referenced_security_group_id   = local.cart_sg_id # source, where is traffic coming from
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
+}
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_shipping" {
+  security_group_id = local.backend_alb_sg_id # destination, where you are creating the rule
+
+  referenced_security_group_id   = local.shipping_sg_id # source, where is traffic coming from
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
+}
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_payment" {
+  security_group_id = local.backend_alb_sg_id # destination, where you are creating the rule
+
+  referenced_security_group_id   = local.payment_sg_id # source, where is traffic coming from
+  from_port   = 80
+  ip_protocol = "tcp"
+  to_port     = 80
+  
+}
+
+
 
 # Frontend
 resource "aws_vpc_security_group_ingress_rule" "frontend_frontend_alb" {
